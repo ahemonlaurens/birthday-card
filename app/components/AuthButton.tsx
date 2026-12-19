@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { auth, signIn, signOut } from "@/auth";
 
 export default async function AuthButton() {
@@ -13,6 +14,7 @@ export default async function AuthButton() {
         className="authBar"
       >
         <span>{session.user.name ?? session.user.email}</span>
+        <Link href="/profil">Mon profil</Link>
         <button type="submit">Se déconnecter</button>
       </form>
     );
