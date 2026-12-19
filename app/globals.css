@@ -76,6 +76,44 @@ a {
   text-decoration: underline;
 }
 
+.authBar a {
+  font-size: 12px;
+}
+
+.profilForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0 4px;
+}
+
+.profilForm label {
+  align-self: flex-start;
+  margin-left: 4px;
+  font-size: 12px;
+  color: #77797c;
+}
+
+.profilForm input {
+  width: 100%;
+  max-width: 280px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid #cfd0d1;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+}
+
+.profilBtn {
+  height: auto;
+  font-size: 16px;
+  line-height: normal;
+  padding: 10px 30px;
+  margin-top: 6px;
+}
+
 .langSelector {
   display: flex;
   justify-content: flex-end;
@@ -212,4 +250,179 @@ hr {
     line-height: 52px;
     padding: 0 24px;
   }
+}
+
+.authBar a,
+.backLink {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.authBar a:hover,
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.profileCard {
+  background: white;
+  border: 3px solid #009dd0;
+  border-radius: 10px;
+  padding: 24px 20px;
+  margin-top: 10px;
+  color: #2a2c30;
+}
+
+.profileCard h1 {
+  font-size: 28px;
+  font-weight: normal;
+  color: #0076a9;
+  margin: 0 0 4px;
+}
+
+.profileCard h2 {
+  font-size: 18px;
+  font-weight: normal;
+  color: #0076a9;
+  margin: 24px 0 12px;
+  padding-top: 16px;
+  border-top: 0.5px solid #cfd0d1;
+}
+
+.profileName {
+  font-size: 14px;
+  color: #77797c;
+  margin: 0;
+}
+
+.addrForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+
+.addrField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.addrField:first-child {
+  grid-column: 1 / -1;
+}
+
+.addrField label {
+  font-size: 13px;
+  color: #4b4f54;
+}
+
+.addrField input {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  padding: 10px;
+  border: 1px solid #cfd0d1;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.addrField input:focus {
+  outline: none;
+  border-color: #009dd0;
+}
+
+.addrField input[aria-invalid="true"] {
+  border-color: #c62828;
+}
+
+.addrError {
+  font-size: 12px;
+  color: #c62828;
+}
+
+.addrSubmit {
+  grid-column: 1 / -1;
+  justify-self: start;
+  background: #009dd0;
+  color: white;
+  border: 2px solid #009dd0;
+  border-radius: 10px;
+  padding: 10px 28px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+}
+
+.addrSubmit:hover:not(:disabled) {
+  background: white;
+  color: #0076a9;
+}
+
+.addrSubmit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.addrMsg {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.addrMsg.success {
+  color: #2e7d32;
+}
+
+.addrMsg.error {
+  color: #c62828;
+}
+
+@media only screen and (max-width: 700px) {
+  .addrForm {
+    grid-template-columns: 1fr;
+  }
+
+  .profileCard h1 {
+    font-size: 22px;
+  }
+}
+
+.addrPurpose {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  color: #77797c;
+}
+
+.addrConsent {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.addrConsent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: #2a2c30;
+  cursor: pointer;
+}
+
+.addrConsent input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.addrConsent label:has(input:disabled) {
+  color: #9a9c9f;
+  cursor: not-allowed;
+}
+
+.addrHelp {
+  font-size: 12px;
+  color: #77797c;
+  margin-left: 24px;
 }

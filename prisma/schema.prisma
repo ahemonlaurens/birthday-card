@@ -14,6 +14,18 @@ model User {
   emailVerified DateTime?
   image         String?
   language      String    @default("fr")
+  firstName     String?
+  lastName      String?
+  birthDate     DateTime?
+  street        String?
+  postalCode    String?
+  city          String?
+  country       String?
+  // Consent to receive a postal invitation to visit the store (RGPD D6).
+  // Off by default, including for existing users.
+  inviteConsent            Boolean   @default(false)
+  inviteConsentGivenAt     DateTime?
+  inviteConsentWithdrawnAt DateTime?
   accounts      Account[]
   sessions      Session[]
 }
