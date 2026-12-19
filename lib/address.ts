@@ -21,14 +21,27 @@ export const EMPTY_ADDRESS: Address = {
   country: "",
 };
 
+// Purpose of the address, shown under the form (RGPD D1).
+export const ADDRESS_PURPOSE =
+  "Utilisée uniquement pour vous envoyer par courrier une invitation à visiter notre magasin pour votre anniversaire.";
+
+// Consent checkbox label (RGPD D6).
+export const INVITE_CONSENT_LABEL =
+  "Je souhaite recevoir par courrier une invitation à visiter le magasin pour mon anniversaire";
+
 // Letters (any language), digits, spaces and common address punctuation.
 const ALLOWED = /^[\p{L}\p{M}\p{N} .,'’\-/#°()]*$/u;
 const POSTAL_CODE = /^[\p{L}\p{N} \-]*$/u;
 
-export type AddressErrors = Partial<Record<AddressField, string>>;
+export type AddressErrors = Partial<Record<AddressField | "inviteConsent", string>>;
+
+export function isCompleteAddress(address: Address): boolean {
+  return ADDRESS_FIELDS.every((field) => address[field.name] !== "");
+}
 
 export function parseAddress(formData: FormData): {
   address: Address;
+  inviteConsent: boolean;
   errors: AddressErrors;
 } {
   const address = { ...EMPTY_ADDRESS };
@@ -46,5 +59,7 @@ export function parseAddress(formData: FormData): {
     }
   }
 
-  return { address, errors };
+  const inviteConsent = formData.get("inviteConsent") === "on";
+
+  return { address, inviteConsent, errors };
 }

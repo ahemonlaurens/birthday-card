@@ -6,17 +6,22 @@ export default async function AuthButton() {
 
   if (session?.user) {
     return (
-      <form
-        action={async () => {
-          "use server";
-          await signOut();
-        }}
-        className="authBar"
-      >
-        <span>{session.user.name ?? session.user.email}</span>
+      <div className="authBar">
+        <span>
+          {session.user.firstName
+            ? [session.user.firstName, session.user.lastName].filter(Boolean).join(" ")
+            : session.user.name ?? session.user.email}
+        </span>
         <Link href="/profil">Mon profil</Link>
-        <button type="submit">Se déconnecter</button>
-      </form>
+        <form
+          action={async () => {
+            "use server";
+            await signOut();
+          }}
+        >
+          <button type="submit">Se déconnecter</button>
+        </form>
+      </div>
     );
   }
 

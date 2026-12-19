@@ -76,6 +76,44 @@ a {
   text-decoration: underline;
 }
 
+.authBar a {
+  font-size: 12px;
+}
+
+.profilForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0 4px;
+}
+
+.profilForm label {
+  align-self: flex-start;
+  margin-left: 4px;
+  font-size: 12px;
+  color: #77797c;
+}
+
+.profilForm input {
+  width: 100%;
+  max-width: 280px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid #cfd0d1;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+}
+
+.profilBtn {
+  height: auto;
+  font-size: 16px;
+  line-height: normal;
+  padding: 10px 30px;
+  margin-top: 6px;
+}
+
 .langSelector {
   display: flex;
   justify-content: flex-end;
@@ -346,4 +384,45 @@ hr {
   .profileCard h1 {
     font-size: 22px;
   }
+}
+
+.addrPurpose {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  color: #77797c;
+}
+
+.addrConsent {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.addrConsent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: #2a2c30;
+  cursor: pointer;
+}
+
+.addrConsent input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.addrConsent label:has(input:disabled) {
+  color: #9a9c9f;
+  cursor: not-allowed;
+}
+
+.addrHelp {
+  font-size: 12px;
+  color: #77797c;
+  margin-left: 24px;
 }
